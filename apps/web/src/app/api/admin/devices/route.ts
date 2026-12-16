@@ -11,3 +11,5 @@ export const GET = handle(async (req: Request) => {
     .all<DeviceRow>();
   return json({ devices: results.map(mapDevice) });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

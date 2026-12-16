@@ -9,3 +9,5 @@ export const DELETE = handle(async (req: Request, ctx: { params: Promise<{ id: s
   await db.prepare("DELETE FROM designs WHERE id = ? AND user_id = ?").bind(id, u.id).run();
   return json({ ok: true });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

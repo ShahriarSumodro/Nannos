@@ -29,3 +29,5 @@ export const GET = handle(async (req: Request) => {
     .all<OrderRow>();
   return json({ orders: results.map(mapOrder) });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

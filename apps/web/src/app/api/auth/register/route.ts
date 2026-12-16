@@ -22,3 +22,5 @@ export const POST = handle(async (req: Request) => {
   const user = publicUser({ id, email: mail, name, role: "customer", status: "active", phone: null, created_at: now() });
   return json({ user, token: kind === "app" ? token : undefined }, 201);
 });
+
+export { OPTIONS } from "@/lib/server/cors";

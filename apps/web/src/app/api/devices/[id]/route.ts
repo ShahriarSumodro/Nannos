@@ -30,3 +30,5 @@ export const DELETE = handle(async (req: Request, ctx: { params: Promise<{ id: s
   await audit(db, u, "device.remove", id);
   return json({ ok: true });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

@@ -20,3 +20,5 @@ export const POST = handle(async (req: Request) => {
   if (kind === "web") await setSessionCookie(token);
   return json({ user: publicUser(row), token: kind === "app" ? token : undefined });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

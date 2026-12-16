@@ -15,3 +15,5 @@ export const GET = handle(async (req: Request, ctx: { params: Promise<{ id: stri
     .all();
   return json({ order: mapOrder(row), events: results });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

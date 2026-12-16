@@ -10,3 +10,5 @@ export const GET = handle(async (req: Request) => {
     .all();
   return json({ entries: results });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

@@ -28,3 +28,5 @@ export const POST = handle(async (req: Request) => {
     .run();
   return json({ id }, 201);
 });
+
+export { OPTIONS } from "@/lib/server/cors";

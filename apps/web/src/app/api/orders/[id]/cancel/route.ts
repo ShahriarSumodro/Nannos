@@ -18,3 +18,5 @@ export const POST = handle(async (req: Request, ctx: { params: Promise<{ id: str
   await audit(db, u, "order.cancel", id);
   return json({ ok: true });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

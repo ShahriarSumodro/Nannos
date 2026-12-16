@@ -87,3 +87,5 @@ export const DELETE = handle(async (req: Request, ctx: Ctx) => {
   await audit(db, admin, "user.delete", id, target.email);
   return json({ ok: true });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

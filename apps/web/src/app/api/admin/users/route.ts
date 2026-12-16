@@ -52,3 +52,5 @@ export const POST = handle(async (req: Request) => {
   await audit(db, admin, `user.create.${role}`, id, mail);
   return json({ id }, 201);
 });
+
+export { OPTIONS } from "@/lib/server/cors";

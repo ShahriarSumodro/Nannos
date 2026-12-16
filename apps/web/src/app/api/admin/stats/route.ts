@@ -77,3 +77,5 @@ export const GET = handle(async (req: Request) => {
     recentUsers: recentUsers.results,
   });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

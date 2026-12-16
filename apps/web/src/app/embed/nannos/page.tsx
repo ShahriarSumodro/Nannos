@@ -30,6 +30,23 @@ export default function EmbedNannos() {
     };
     document.documentElement.style.background = "transparent";
     document.body.style.background = "transparent";
+    // The app's web preview embeds this page in an iframe and talks via postMessage.
+    const onMsg = (e: MessageEvent) => {
+      let d: unknown = e.data;
+      if (typeof d === "string") {
+        try {
+          d = JSON.parse(d);
+        } catch {
+          return;
+        }
+      }
+      const m = d as { type?: string; expression?: string; config?: unknown };
+      if (m?.type !== "nannos") return;
+      if (m.expression) window.nannos?.setExpression(m.expression);
+      if (m.config) window.nannos?.setConfig(m.config);
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
   }, []);
 
   return (

@@ -1,0 +1,10 @@
+{
+  // Web preview of the Flutter app, served as static assets on Cloudflare (free plan).
+  "$schema": "../web/node_modules/wrangler/config-schema.json",
+  "name": "nannos-app",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./build/web",
+    "not_found_handling": "single-page-application"
+  }
+}

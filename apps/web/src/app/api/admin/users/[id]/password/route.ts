@@ -14,3 +14,5 @@ export const POST = handle(async (req: Request, ctx: { params: Promise<{ id: str
   await audit(db, admin, "user.password_reset", id);
   return json({ ok: true });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

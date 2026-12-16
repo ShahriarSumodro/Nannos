@@ -49,3 +49,5 @@ export const PATCH = handle(async (req: Request, ctx: Ctx) => {
   await audit(db, admin, "order.update", id, JSON.stringify({ code: row.code, ...b }));
   return json({ ok: true });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

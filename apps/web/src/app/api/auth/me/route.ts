@@ -23,3 +23,5 @@ export const PATCH = handle(async (req: Request) => {
   }
   return json({ user: publicUser({ ...u, name, phone }) });
 });
+
+export { OPTIONS } from "@/lib/server/cors";

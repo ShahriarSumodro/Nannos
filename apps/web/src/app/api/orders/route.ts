@@ -59,3 +59,5 @@ export const POST = handle(async (req: Request) => {
   await audit(db, u, "order.create", id, code);
   return json({ id, code }, 201);
 });
+
+export { OPTIONS } from "@/lib/server/cors";

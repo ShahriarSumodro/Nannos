@@ -42,3 +42,5 @@ export const POST = handle(async (req: Request) => {
   const row = await db.prepare("SELECT * FROM devices WHERE serial = ?").bind(serial).first<DeviceRow>();
   return json({ device: mapDevice(row!) }, existing ? 200 : 201);
 });
+
+export { OPTIONS } from "@/lib/server/cors";
