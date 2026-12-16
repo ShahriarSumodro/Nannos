@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* ---------- Nannos design tokens ---------- */
+:root {
+  --ink: #1b1530;
+  --ink-2: #2b2445;
+  --cream: #fff8ef;
+  --paper: #ffffff;
+  --sand: #f6ecdd;
+  --line: #eadfce;
+  --muted: #5f5874;
+  --coral: #ff6b4a;
+  --coral-deep: #d9472a;
+  --mint: #7fddb5;
+  --sky: #8cc8ff;
+  --lilac: #c3b1ff;
+  --butter: #ffd86b;
+  --blush: #f7b2c8;
+  --glow: #5cf2ff;
+  --success: #1f9d63;
+  --danger: #d8342b;
+  --warning: #c98a07;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-lilac: var(--lilac);
+  --color-butter: var(--butter);
+  --color-blush: var(--blush);
+  --color-glow: var(--glow);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+  --shadow-soft: 0 1px 2px rgb(27 21 48 / 0.04), 0 8px 24px -8px rgb(27 21 48 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(27 21 48 / 0.05), 0 24px 48px -16px rgb(27 21 48 / 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+::selection {
+  background: var(--butter);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Subtle paper grain on marketing pages */
+.grain {
+  background-image: radial-gradient(rgb(27 21 48 / 0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee, .floaty { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
