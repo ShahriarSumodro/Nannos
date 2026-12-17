@@ -12,7 +12,7 @@ export default function DownloadPage() {
         eyebrow="Get the app"
         tone="sky"
         title="Nannos in your pocket"
-        sub="Preview build. The Android app installs straight from here; the app tells you when a new version is ready."
+        sub="Preview build. The Android app installs straight from here. Download again to update."
       />
       <Container className="grid gap-5 pb-24 md:grid-cols-2">
         <div className="rounded-4xl bg-paper p-8 ring-1 ring-line">
@@ -21,10 +21,10 @@ export default function DownloadPage() {
           <p className="mt-2 text-muted">
             Download the APK on your phone and open it. Android will ask to allow installs from your browser the first time.
           </p>
-          <span aria-disabled="true" className={btn("primary", "lg", "mt-6 opacity-50 pointer-events-none")}>
-            <Download className="h-4 w-4" aria-hidden /> APK coming with the next build
-          </span>
-          <p className="mt-3 text-sm text-muted">Until then, use the web preview on the right.</p>
+          <a href="/download/nannos-android.apk" download className={btn("primary", "lg", "mt-6")}>
+            <Download className="h-4 w-4" aria-hidden /> Download APK (19 MB)
+          </a>
+          <p className="mt-3 text-sm text-muted">For 64-bit Android phones (almost all phones from 2017 on).</p>
         </div>
         <div className="rounded-4xl bg-paper p-8 ring-1 ring-line">
           <Globe className="h-8 w-8 text-coral-deep" aria-hidden />
