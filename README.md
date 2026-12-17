@@ -54,6 +54,31 @@ cd firmware
 pio run -t upload && pio device monitor
 ```
 
+## Auto-deploy (GitHub Actions)
+
+Every push to `main` runs `.github/workflows/deploy.yml`: app tests, signed Android APK
+(served at `/download/nannos-android.apk`), D1 migrations, website + API, and the app web preview.
+
+It needs four repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | What it is |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API token with **Workers Scripts: Edit** and **D1: Edit** |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
+| `ANDROID_KEYSTORE_BASE64` | Release keystore, base64 (kept in the git-ignored `.secrets/` folder) |
+| `ANDROID_KEYSTORE_PASSWORD` | Its password (also in `.secrets/`) |
+
+Back up `.secrets/nannos-release.jks` and its password somewhere safe. Android only installs an update
+over the existing app if it is signed with the same key; lose it and everyone must uninstall to update.
+
+## Games in the app
+
+Chess (own engine, levels rated about 500 / 1000 / 1500 / 2000), checkers, Reversi, Connect Four,
+tic tac toe, Dots & Boxes, Memory Match, Rock Paper Scissors and Nannos Says. Each opens a lobby with
+rules and a level picker; results are kept per level on the phone. Engines live in `apps/mobile/lib/games`
+and are covered by `apps/mobile/test/engines_test.dart` (chess move generation is perft-verified).
+
 ## Licenses to know
 - BLE in the app uses `universal_ble` (BSD-3). `flutter_blue_plus` was avoided: it needs a paid license for any commercial use.
-- Chess piece art: `chess_vectors_flutter` (MIT).
+- Chess piece art: `chess_vectors_flutter` (MIT). Chess rules in the UI: `chess` (BSD-2). The chess engine is our own code.
+- Sound: `audioplayers` (MIT). All sound effects are synthesised in code, no audio files.

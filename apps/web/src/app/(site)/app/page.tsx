@@ -9,7 +9,7 @@ import { Phone } from "@/components/site/phone";
 export const metadata: Metadata = { title: "The Nannos app", description: "The free companion app for Android and iOS: games, focus timer, device settings and order tracking." };
 
 const features = [
-  { icon: Gamepad2, title: "All the games", text: "Chess, checkers, tic tac toe, Connect Four — more over time." },
+  { icon: Gamepad2, title: "All the games", text: "Nine games, from chess (rated 500 to 2000) to Memory Match and Nannos Says. Pick a level before every game." },
   { icon: Timer, title: "Focus timer", text: "Start Pomodoro sessions and see your streaks." },
   { icon: Bluetooth, title: "One-tap pairing", text: "Bluetooth LE. Works offline, no Wi-Fi setup." },
   { icon: SlidersHorizontal, title: "Device controls", text: "Brightness, volume, personality, night mode, updates." },

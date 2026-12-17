@@ -1,4 +1,4 @@
-const words = ["Living face", "Pomodoro focus", "Chess", "Checkers", "Tic tac toe", "Connect Four", "Touch & shake", "Moods", "Alarms", "Made to order"];
+const words = ["Living face", "Pomodoro focus", "Chess", "Checkers", "Reversi", "Connect Four", "Memory Match", "Rock Paper Scissors", "Touch & shake", "Moods", "Alarms", "Made to order"];
 
 export function Marquee() {
   const row = [...words, ...words];

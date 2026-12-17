@@ -26,7 +26,7 @@ const big = [
 const grid = [
   { icon: Hand, title: "Touch & pet", text: "Capacitive face and head zones. Pet it for a purr, poke it for a giggle." },
   { icon: Vibrate, title: "Shake & tilt", text: "6-axis motion sensor. Shake to roll dice, tilt to make it dizzy." },
-  { icon: Gamepad2, title: "Game buddy", text: "Plays chess, checkers, tic tac toe and Connect Four through the app." },
+  { icon: Gamepad2, title: "Game buddy", text: "Nine games in the app: chess, checkers, Reversi, Connect Four, Dots & Boxes, Memory Match and more." },
   { icon: Timer, title: "Pomodoro", text: "Custom work and break lengths, daily streaks and gentle chimes." },
   { icon: AlarmClock, title: "Alarms & timers", text: "Wakes you with a stretch and a yawn instead of a beep." },
   { icon: Bell, title: "Phone nudges", text: "Optional: a little wave when your phone gets a call." },

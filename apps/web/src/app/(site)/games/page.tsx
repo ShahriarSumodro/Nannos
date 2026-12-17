@@ -6,13 +6,18 @@ import { Reveal } from "@/components/ui/reveal";
 import { Container, PageHero, SectionHeading } from "@/components/ui/section";
 import { MiniBoard, Phone } from "@/components/site/phone";
 
-export const metadata: Metadata = { title: "Games", description: "Play chess, checkers, tic tac toe and Connect Four with Nannos. It watches, thinks and reacts to every move." };
+export const metadata: Metadata = { title: "Games", description: "Nine games to play with Nannos: chess, checkers, Reversi, Connect Four, tic tac toe, Dots & Boxes, Memory Match, Rock Paper Scissors and Nannos Says. It watches, thinks and reacts to every move." };
 
 const games = [
-  { name: "Chess", level: "5 difficulty levels", text: "From 'just learned the moves' to 'please let me win'. Nannos narrates captures with its face.", color: "bg-lilac/60" },
-  { name: "Checkers", level: "Forced captures & kings", text: "Classic 8×8 draughts. Nannos gets very smug about double jumps.", color: "bg-mint/60" },
-  { name: "Tic tac toe", level: "Easy to unbeatable", text: "Quick rounds for coffee breaks. On hard, good luck.", color: "bg-butter" },
-  { name: "Connect Four", level: "3 difficulty levels", text: "Drop discs, plan traps, watch Nannos panic when you line up three.", color: "bg-blush/70" },
+  { name: "Chess", level: "Rated 500 · 1000 · 1500 · 2000", text: "From 'just learned the moves' to a sharp 2000-rated opponent. Hints, takebacks, check and checkmate effects.", color: "bg-lilac/60" },
+  { name: "Checkers", level: "Forced captures & kings", text: "Classic 8×8 draughts with animated multi-jumps. Nannos gets very smug about double jumps.", color: "bg-mint/60" },
+  { name: "Reversi", level: "4 levels", text: "Trap and flip. Discs spin over in waves, and Nannos guards its corners.", color: "bg-mint/40" },
+  { name: "Connect Four", level: "4 levels", text: "Drop discs, plan traps, watch Nannos panic when you line up three.", color: "bg-blush/70" },
+  { name: "Tic tac toe", level: "Easy to unbeatable", text: "Quick rounds for coffee breaks. On unbeatable, a draw is a win.", color: "bg-butter" },
+  { name: "Dots & Boxes", level: "4 levels", text: "Close a box, go again. On expert, Nannos counts chains and knows the double-cross.", color: "bg-sky/60" },
+  { name: "Memory Match", level: "16 to 24 cards", text: "Take turns flipping cards. Nannos watches every flip, and on expert it never forgets.", color: "bg-coral/30" },
+  { name: "Rock Paper Scissors", level: "Up to mind reader", text: "Nannos learns your habits and throws what beats them. Can you stay unpredictable?", color: "bg-butter/60" },
+  { name: "Nannos Says", level: "Beat your best", text: "Nannos lights up a pattern of colours, sounds and faces. Copy it, one step longer each round.", color: "bg-lilac/40" },
 ];
 
 const loop = [
@@ -33,9 +38,9 @@ export default function GamesPage() {
       >
         <LinkButton href="/app">Get the app</LinkButton>
       </PageHero>
-      <Container className="grid gap-5 pb-24 sm:grid-cols-2">
+      <Container className="grid gap-5 pb-24 sm:grid-cols-2 lg:grid-cols-3">
         {games.map((g, i) => (
-          <Reveal key={g.name} delay={(i % 2) * 0.08}>
+          <Reveal key={g.name} delay={(i % 3) * 0.08}>
             <article className={`h-full rounded-4xl p-8 ${g.color}`}>
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink/60">{g.level}</p>
               <h2 className="mt-2 text-4xl font-bold">{g.name}</h2>

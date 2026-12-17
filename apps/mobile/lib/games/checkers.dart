@@ -139,11 +139,11 @@ class Checkers {
     }
   }
 
-  /// level 0..2 → depth 2, 4, 6.
+  /// level 0..3 → depth 1, 3, 5, 7.
   CheckersMove bestMove(int level) {
     final ms = moves(2)..shuffle(Random());
     if (level == 0 && Random().nextDouble() < 0.3) return ms.first;
-    final depth = [2, 4, 6][level];
+    final depth = [1, 3, 5, 7][level];
     var best = -1 << 30;
     var pick = ms.first;
     for (final m in ms) {

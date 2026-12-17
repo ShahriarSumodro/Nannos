@@ -10,7 +10,7 @@ const groups: [string, [string, string][]][] = [
   ["Senses", [["Motion", "6-axis IMU (accelerometer + gyroscope)"], ["Head touch", "Capacitive pad under the shell"], ["Sound", "Dual microphones · 1 W speaker"]]],
   ["Power", [["Battery", "1000 mAh Li-Po, 3.7 V"], ["Charging", "USB-C, ~1.5 h to full"], ["Runtime", "Up to 6 h on battery (typical use)"]]],
   ["Body", [["Size", "≈ 9 × 7 × 10 cm (H × D × W)"], ["Weight", "≈ 140 g"], ["Material", "Matte PLA shell, fabric outfits, swappable parts"]]],
-  ["App", [["Platforms", "Android 8+ · iOS 15+"], ["Games", "Chess, checkers, tic tac toe, Connect Four"], ["Updates", "Over-the-air firmware through the app"]]],
+  ["App", [["Platforms", "Android 8+ · iOS 15+"], ["Games", "Chess, checkers, Reversi, Connect Four, tic tac toe, Dots & Boxes, Memory Match, Rock Paper Scissors, Nannos Says"], ["Updates", "Over-the-air firmware through the app"]]],
 ];
 
 export default function SpecsPage() {

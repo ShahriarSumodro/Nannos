@@ -18,7 +18,7 @@ export function GamesTeaser() {
           />
           <Reveal delay={0.1}>
             <ul className="mt-8 grid grid-cols-2 gap-3 text-[15px] font-semibold sm:max-w-md">
-              {["Chess", "Checkers", "Tic tac toe", "Connect Four"].map((g) => (
+              {["Chess", "Checkers", "Reversi", "Connect Four", "Dots & Boxes", "Memory Match", "Rock Paper Scissors", "Nannos Says"].map((g) => (
                 <li key={g} className="rounded-2xl bg-paper px-4 py-3 shadow-soft ring-1 ring-line">
                   {g}
                 </li>

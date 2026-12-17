@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import '../core/theme.dart';
 import '../services/device_hub.dart';
 import 'face_painter.dart';
+import 'fx.dart';
+import 'sfx.dart';
 
 /// Nannos' presence during games: its face, a speech bubble and the link status.
 class BuddyBar extends StatelessWidget {
@@ -56,20 +58,59 @@ class BuddyBar extends StatelessWidget {
   }
 }
 
-/// Shared layout for every game.
+/// Shared layout for every game: Nannos on top, the board with its effects layer, then controls.
 class GameScaffold extends StatelessWidget {
-  const GameScaffold({super.key, required this.title, required this.says, required this.board, required this.controls, this.levels, this.level = 0, this.onLevel});
+  const GameScaffold({
+    super.key,
+    required this.title,
+    required this.says,
+    required this.board,
+    required this.fx,
+    required this.onAgain,
+    this.levelName,
+    this.controls = const [],
+    this.header,
+    this.footer,
+    this.maxBoardWidth = 480,
+  });
   final String title, says;
+  final String? levelName;
   final Widget board;
+  final FxController fx;
+  final VoidCallback onAgain;
   final List<Widget> controls;
-  final List<String>? levels;
-  final int level;
-  final ValueChanged<int>? onLevel;
+  final Widget? header, footer;
+  final double maxBoardWidth;
 
   @override
   Widget build(BuildContext context) {
+    void changeLevel() => Navigator.maybePop(context);
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        title: Text(title),
+        actions: [
+          if (levelName != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: ActionChip(
+                avatar: const Icon(Icons.tune_rounded, size: 16),
+                label: Text(levelName!),
+                onPressed: changeLevel,
+                backgroundColor: C.butter,
+                side: const BorderSide(color: C.ink, width: 1.5),
+                shape: const StadiumBorder(),
+              ),
+            ),
+          ValueListenableBuilder(
+            valueListenable: Sound.muted,
+            builder: (_, muted, __) => IconButton(
+              tooltip: muted ? 'Sound off' : 'Sound on',
+              onPressed: Sound.toggle,
+              icon: Icon(muted ? Icons.volume_off_rounded : Icons.volume_up_rounded),
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: LayoutBuilder(builder: (context, box) {
           return SingleChildScrollView(
@@ -79,20 +120,21 @@ class GameScaffold extends StatelessWidget {
               child: Column(
                 children: [
                   BuddyBar(says: says),
-                  if (levels != null) ...[
-                    const SizedBox(height: 12),
-                    SegmentedButton<int>(
-                      showSelectedIcon: false,
-                      segments: [for (var i = 0; i < levels!.length; i++) ButtonSegment(value: i, label: Text(levels![i]))],
-                      selected: {level},
-                      onSelectionChanged: (s) => onLevel?.call(s.first),
-                      style: ButtonStyle(
-                        backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? C.butter : C.paper),
-                      ),
-                    ),
+                  const SizedBox(height: 12),
+                  if (header != null) ...[
+                    Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxBoardWidth), child: header!)),
+                    const SizedBox(height: 10),
                   ],
-                  const SizedBox(height: 16),
-                  Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 480), child: board)),
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: maxBoardWidth),
+                      child: FxLayer(fx: fx, onAgain: onAgain, onChangeLevel: changeLevel, child: board),
+                    ),
+                  ),
+                  if (footer != null) ...[
+                    const SizedBox(height: 10),
+                    Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxBoardWidth), child: footer!)),
+                  ],
                   const SizedBox(height: 16),
                   Wrap(spacing: 10, runSpacing: 10, alignment: WrapAlignment.center, children: controls),
                 ],
@@ -102,5 +144,41 @@ class GameScaffold extends StatelessWidget {
         }),
       ),
     );
+  }
+}
+
+/// A small score pill: "You 2 · Nannos 1".
+class ScoreLine extends StatelessWidget {
+  const ScoreLine({super.key, required this.you, required this.nannos, this.youLabel = 'You', this.nannosLabel = 'Nannos', this.yourTurn});
+  final int you, nannos;
+  final String youLabel, nannosLabel;
+  final bool? yourTurn;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget side(String label, int v, Color c, bool active) => Expanded(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 250),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: active ? c : C.paper,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: active ? C.ink : C.line, width: active ? 2 : 1),
+            ),
+            child: Row(children: [
+              Expanded(child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis)),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
+                child: Text('$v', key: ValueKey(v), style: display(22)),
+              ),
+            ]),
+          ),
+        );
+    return Row(children: [
+      side(youLabel, you, C.mint, yourTurn == true),
+      const SizedBox(width: 10),
+      side(nannosLabel, nannos, C.lilac, yourTurn == false),
+    ]);
   }
 }

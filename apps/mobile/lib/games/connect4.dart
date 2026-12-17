@@ -110,9 +110,9 @@ class Connect4 {
     }
   }
 
-  /// level 0..2 → search depth 2, 4, 6.
+  /// level 0..3 → search depth 1, 3, 5, 7.
   int bestMove(int level) {
-    final depth = [2, 4, 6][level];
+    final depth = [1, 3, 5, 7][level];
     final rnd = Random();
     if (level == 0 && rnd.nextDouble() < 0.3) return validCols[rnd.nextInt(validCols.length)];
     var best = -1 << 30;

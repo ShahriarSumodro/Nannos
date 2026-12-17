@@ -25,11 +25,11 @@ class TicTacToe {
   bool get full => cells.every((c) => c != null);
   bool get over => winner() != null || full;
 
-  /// 0 easy, 1 medium, 2 unbeatable.
+  /// 0 easy, 1 medium, 2 hard, 3 unbeatable.
   int bestMove(int level) {
     final free = [for (var i = 0; i < 9; i++) if (cells[i] == null) i];
     final rnd = Random();
-    final randomChance = [0.6, 0.25, 0.0][level];
+    final randomChance = [0.65, 0.35, 0.12, 0.0][level];
     if (rnd.nextDouble() < randomChance) return free[rnd.nextInt(free.length)];
     var best = -1000, move = free.first;
     for (final i in free) {

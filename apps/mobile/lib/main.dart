@@ -6,11 +6,13 @@ import 'screens/onboarding.dart';
 import 'screens/shell.dart';
 import 'services/device_hub.dart';
 import 'services/session.dart';
+import 'widgets/sfx.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final session = Session()..load();
   final hub = DeviceHub()..load();
+  Sound.init();
   runApp(MultiProvider(
     providers: [
       ChangeNotifierProvider.value(value: session),

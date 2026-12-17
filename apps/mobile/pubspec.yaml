@@ -44,6 +44,7 @@ dependencies:
   web: ^1.1.1
   chess_vectors_flutter: ^1.1.0
   universal_ble: ^3.5.1
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:

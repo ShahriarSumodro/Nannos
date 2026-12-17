@@ -42,7 +42,7 @@ export function Bento() {
           <Reveal className="md:col-span-2" delay={0.04}>
             <article className="h-full rounded-4xl bg-lilac/60 p-8">
               <h3 className="text-2xl font-bold">Plays with you</h3>
-              <p className="mt-2 text-ink/75">Chess, checkers, tic tac toe and Connect Four in the app. Nannos watches every move.</p>
+              <p className="mt-2 text-ink/75">Nine games in the app, from chess to Memory Match. Nannos watches every move.</p>
               <div className="mt-6 max-w-[200px] rotate-[-4deg] rounded-2xl bg-paper p-2 shadow-lift">
                 <MiniBoard />
               </div>
